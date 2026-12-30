@@ -10,24 +10,36 @@
 ## About
 
 UniBooks keeps university-level textbooks and the study material built from them in
-one place, so they are easy to find, cite and study from. Content is grouped by subject,
-one folder per collection, and every folder documents itself.
+one place, so they are easy to find, cite and study from. Textbooks are grouped by
+subject under `Text_Books`, while reference works live in their own collections.
 
 Everything here is for personal study and reference.
 
 ## Collections
 
-| Folder | Contents | Size |
-|---|---|---|
-| [Network-Engineering](Network-Engineering/README.md) | Computer networking and computer-organization textbooks, 3 scanned PDFs | 262 MB |
-| [Lexis-WorkBank](Lexis-WorkBank/README.md) | The ODE bilingual dictionary and the Obsidian word bank generated from it | 188 MB |
+| Folder | Contents |
+|---|---|
+| [Text_Books](Text_Books/) | Textbooks, organized by subject and stored with Git LFS |
+| [Lexis-WorkBank](Lexis-WorkBank/README.md) | The ODE bilingual dictionary and the Obsidian word bank generated from it |
 
-### Network-Engineering
+### Text_Books
+
+| Folder | Contents | PDF size |
+|---|---|---|
+| [Programming_Language](Text_Books/Programming_Language/) | *Java基础案例教程* — 黑马程序员 · 32.17 MB | 32,167,785 bytes |
+| [Artificial_Intelligence](Text_Books/Artificial_Intelligence/) | *人工智能导论*（第 2 版）— 莫宏伟 · 11.08 MB | 11,076,867 bytes |
+| [Network-Engineering](Text_Books/Network-Engineering/README.md) | Computer networking and computer-organization textbooks, 3 scanned PDFs | 273,645,375 bytes |
+
+Direct links to the new textbooks:
+
+- [Java基础案例教程 — 黑马程序员](<Text_Books/Programming_Language/Java基础案例教程-黑马程序员-9787115653840.pdf>)
+- [人工智能导论（第 2 版）— 莫宏伟](<Text_Books/Artificial_Intelligence/人工智能导论(第2版)-莫宏伟-9787115 619310.pdf>)
+
+#### Network-Engineering
 
 Textbooks for networking and computer organization: 谢希仁's *Computer Networks* (9th
 and 8th editions) and 蒋本珊's *Principles of Computer Organization* (4th edition).
-Stored with Git LFS. See the [folder README](Network-Engineering/README.md) for the
-catalogue, download guidance and the LFS quota caveat.
+See the [folder README](Text_Books/Network-Engineering/README.md) for the catalogue.
 
 ### Lexis-WorkBank
 
@@ -41,10 +53,11 @@ generated.
 
 Two storage mechanisms are in use, and they behave differently:
 
-- **`Network-Engineering` uses Git LFS.** A plain clone without LFS installed gives you
-  small pointer files instead of PDFs. Run `git lfs install` first. The free tier allows
-  1 GB of LFS traffic per month, and these three books total 262 MB, so roughly four
-  full downloads exhaust the month's quota.
+- **`Text_Books` uses Git LFS.** A plain clone without LFS installed gives you small
+  pointer files instead of PDFs. Run `git lfs install` first. The five PDFs total
+  316,900,847 bytes (about 302.22 MiB, or 316.9 MB decimal). With the GitHub free tier's
+  1 GB of LFS traffic per month, roughly three complete downloads exhaust the month's
+  quota.
 - **`Lexis-WorkBank` uses ordinary Git objects.** No LFS setup needed; it is dragged
   down with every clone.
 
@@ -56,7 +69,7 @@ cd UniBooks
 git lfs pull
 ```
 
-To skip the 262 MB of textbooks and fetch only the text material:
+To skip the textbooks and fetch only `Lexis-WorkBank`:
 
 ```bash
 GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/Che-Year/UniBooks.git
